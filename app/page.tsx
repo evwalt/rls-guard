@@ -205,7 +205,7 @@ export default function Page() {
             border: "1px solid #30363d",
             borderRadius: 8,
             padding: 12,
-            fontFamily: "monospace",
+            fontFamily: "var(--font-mono), monospace",
             fontSize: 13,
           }}
         />

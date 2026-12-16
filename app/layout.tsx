@@ -1,4 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { Red_Hat_Mono, Red_Hat_Text } from "next/font/google";
+
+// Red Hat Text and Mono read as infrastructure tooling, and the mono keeps policy names and SQL
+// aligned with the body text instead of falling back to the platform's monospace.
+const bodyFont = Red_Hat_Text({ subsets: ["latin"], variable: "--font-body" });
+const monoFont = Red_Hat_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 const siteUrl = "https://rls-guard.evanwalter.dev";
 const title = "RLS Guard: Supabase Row-Level Security Scanner";
@@ -67,12 +73,13 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#0b0f14", color: "#e6edf3" }}>
+    <html lang="en" className={`${bodyFont.variable} ${monoFont.variable}`}>
+      <body style={{ margin: 0, fontFamily: "var(--font-body), system-ui, sans-serif", background: "#0b0f14", color: "#e6edf3" }}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <style>{`code, pre { font-family: var(--font-mono), ui-monospace, monospace; }`}</style>
         {children}
       </body>
     </html>
